@@ -42,13 +42,14 @@ in $A.free<byte>($A.thaw<byte>(fk)) end
 implement main0 () = let
   var input = @[char][72]('x', ' ', '=', ' ', '1', '\n', '\133', 'p', 'a', 'c', 'k', 'a', 'g', 'e', ']', ' ', '#', ' ', 'h', '\n', 'n', 'a', 'm', 'e', ' ', '=', ' ', '\047', 'l', 'i', 't', '\047', '\n', 'u', 'n', 's', 'a', 'f', 'e', ' ', '=', ' ', 't', 'r', 'u', 'e', ' ', '#', ' ', 'c', '\n', 'k', 'i', 'n', 'd', ' ', '=', ' ', '\042', 'b', 'i', 'n', '\042', '\n', '\133', 'e', 'm', 'p', 't', 'y', ']', '\n')
   val @(fi, bi) = $A.freeze<byte>($S.from_char_array(input, 72))
-  val pr = $T.parse(bi, 72)
+  val pr = $T.parse_whole(bi, 72)
   val () = $A.drop<byte>(fi, bi)
   val () = $A.free<byte>($A.thaw<byte>(fi))
 in
   case+ pr of
-  | ~$R.err(_) => println! ("parse error")
-  | ~$R.ok(d) => let
+  | ~$T.Too_many_bytes() => println! ("parse error")
+  | ~$T.Too_many_entries() => println! ("parse error")
+  | ~$T.Whole(d) => let
       var s0 = @[char][7]('p', 'a', 'c', 'k', 'a', 'g', 'e')
       val () = _sec(d, s0, 7)
       var s1 = @[char][5]('e', 'm', 'p', 't', 'y')

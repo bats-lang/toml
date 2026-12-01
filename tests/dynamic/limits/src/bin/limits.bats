@@ -1,12 +1,10 @@
 #include "share/atspre_staload.hats"
 #use array as A
 #use arith as AR
-#use result as R
 #use str as S
 #use toml as T
 
-(* bats-lang/toml#46: parse_whole says when a document does not fit
-   (limits); parse, kept for one version, still cuts (parse-old). *)
+(* bats-lang/toml#46: parse_whole says when a document does not fit (limits). *)
 
 fn _put {l:agz}{n:pos}{i:nat | i < n}{c:nat | c < 256}
   (buf: !$A.arr(byte, l, n), i: int i, c: int c): void =
@@ -38,11 +36,6 @@ fn _try {l:agz}{n:pos}{len:nat | len <= n}
     | ~$T.Whole(d) => let val () = println! ("Whole") in $T.toml_free(d) end
     | ~$T.Too_many_bytes() => println! ("Too_many_bytes")
     | ~$T.Too_many_entries() => println! ("Too_many_entries")): void
-  val old = $T.parse(bw, len)
-  val () = print! (name, " old: ")
-  val () = (case+ old of
-    | ~$R.ok(d) => let val () = println! ("ok") in $T.toml_free(d) end
-    | ~$R.err(_) => println! ("err")): void
   val () = $A.drop<byte>(fz, bw)
   val () = $A.free<byte>($A.thaw<byte>(fz))
 in end

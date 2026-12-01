@@ -19,13 +19,14 @@ fun _pr {l:agz}{m:pos}{i:nat | i <= m} .<m - i>.
 
 fn _case {n:pos | n <= 1048576} (cs: &(@[char][n]), n: int n): void = let
   val @(fi, bi) = $A.freeze<byte>($S.from_char_array(cs, n))
-  val pr = $T.parse(bi, n)
+  val pr = $T.parse_whole(bi, n)
   val () = $A.drop<byte>(fi, bi)
   val () = $A.free<byte>($A.thaw<byte>(fi))
 in
   case+ pr of
-  | ~$R.err(_) => println! ("parse error")
-  | ~$R.ok(d) => let
+  | ~$T.Too_many_bytes() => println! ("parse error")
+  | ~$T.Too_many_entries() => println! ("parse error")
+  | ~$T.Whole(d) => let
       val mb = $A.alloc<byte>(256)
       val @(off, k) = $T.syntax_error(d, mb, 256)
       val () = print! (off, " ")
