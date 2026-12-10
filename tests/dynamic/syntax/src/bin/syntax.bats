@@ -1,6 +1,5 @@
 #include "share/atspre_staload.hats"
 #use array as A
-#use result as R
 #use str as S
 #use toml as T
 
