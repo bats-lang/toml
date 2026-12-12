@@ -49,13 +49,14 @@ in end
 implement main0 () = let
   var input = @[char][149]('#', ' ', 'c', 'o', 'm', 'm', 'e', 'n', 't', '\n', '\133', 'p', 'a', 'c', 'k', 'a', 'g', 'e', ']', '\n', 'n', 'a', 'm', 'e', ' ', '=', ' ', '\042', 'h', 'e', 'l', 'l', 'o', '\042', '\n', 'k', 'i', 'n', 'd', '=', '\042', 'l', 'i', 'b', '\042', ' ', ' ', '\n', '\t', 'u', 'n', 's', 'a', 'f', 'e', ' ', '=', ' ', 'f', 'a', 'l', 's', 'e', '\r', '\n', '\133', 'd', 'e', 'p', 'e', 'n', 'd', 'e', 'n', 'c', 'i', 'e', 's', ']', '\n', '\042', 'a', 'r', 'i', 't', 'h', '\042', ' ', '=', ' ', '\042', '\042', '\n', 's', 't', 'r', ' ', '=', ' ', '\042', 'a', ' ', 'b', '\042', '\n', '\133', 'e', 'm', 'p', 't', 'y', ']', '\n', 'x', ' ', '=', ' ', '\n', 'n', 'o', 'e', 'q', ' ', 'l', 'i', 'n', 'e', '\n', '\133', 'p', 'a', 'c', 'k', 'a', 'g', 'e', ']', '\n', 'v', 'e', 'r', 's', 'i', 'o', 'n', ' ', '=', ' ', '3')
   val @(fi, bi) = $A.freeze<byte>($S.from_char_array(input, 149))
-  val pr = $T.parse(bi, 149)
+  val pr = $T.parse_whole(bi, 149)
   val () = $A.drop<byte>(fi, bi)
   val () = $A.free<byte>($A.thaw<byte>(fi))
 in
   case+ pr of
-  | ~$R.err(_) => println! ("parse error")
-  | ~$R.ok(d) => let
+  | ~$T.Too_many_bytes() => println! ("parse error")
+  | ~$T.Too_many_entries() => println! ("parse error")
+  | ~$T.Whole(d) => let
   var s0 = @[char][7]('p', 'a', 'c', 'k', 'a', 'g', 'e')
   var k0 = @[char][4]('n', 'a', 'm', 'e')
   val () = _get(d, s0, 7, k0, 4, 64)
